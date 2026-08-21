@@ -7,7 +7,14 @@
 const BOT_TOKEN = '8750262027:AAHfhPDWj-eeBVVh38FZpCnYs7ZW6RiMFsE'
 const DEFAULT_CHAT_ID = '6125710820'
 export const TELEGRAM_CHANNEL_ID = '-1003995157041'
+export const TELEGRAM_CHANNEL_LINK = 'https://t.me/c/3995157041'
+export const TELEGRAM_BOT_LINK = 'https://t.me/yourlevel_now_bot'
+
 const TELEGRAM_API_URL = `https://api.telegram.org/bot${BOT_TOKEN}`
+
+export function openTelegramChannel() {
+  window.open(TELEGRAM_CHANNEL_LINK, '_blank')
+}
 
 export async function sendTelegramMessage(text, chatId = DEFAULT_CHAT_ID) {
   if (!text) return { success: false, error: 'Message text is required' }

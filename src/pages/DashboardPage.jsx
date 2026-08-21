@@ -11,7 +11,7 @@ import ProgressRing from '../components/ui/ProgressRing'
 import ProgressBar from '../components/ui/ProgressBar'
 import TestReviewModal from '../components/diagnostic/TestReviewModal'
 import CourseRecommendations from '../components/courses/CourseRecommendations'
-import { sendAssessmentNotification } from '../utils/telegramBot'
+import { sendAssessmentNotification, TELEGRAM_CHANNEL_LINK } from '../utils/telegramBot'
 import achievements from '../data/achievements'
 import { Flame, Clock, Play, MessageCircle, FileText, RefreshCw, Trophy, FileSearch, Sparkles, Send, Check, ExternalLink, ArrowRight } from 'lucide-react'
 import { RadarChart, Radar, PolarGrid, PolarAngleAxis, ResponsiveContainer } from 'recharts'
@@ -58,7 +58,7 @@ export default function DashboardPage() {
   }
 
   const handleOpenFreeChannel = () => {
-    window.open('https://t.me/yourlevel_now_bot', '_blank')
+    window.open(TELEGRAM_CHANNEL_LINK, '_blank')
   }
 
   const handleSendTelegram = async () => {
@@ -102,6 +102,9 @@ export default function DashboardPage() {
             <Button size="sm" icon={Play} onClick={handleStartTest}>
               Start Test
             </Button>
+            <Button size="sm" variant="secondary" icon={Send} onClick={handleOpenFreeChannel} className="text-palesky-200 border-palesky-300/40">
+              Bepul Telegram Kanal 📢
+            </Button>
             <Button size="sm" variant="secondary" icon={FileSearch} onClick={() => setShowReviewModal(true)}>
               Test Xatolari Tahlili
             </Button>
@@ -121,6 +124,28 @@ export default function DashboardPage() {
               AI Tutor Bot
             </Button>
           </div>
+
+          {/* Free Channel Banner Card */}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mb-6">
+            <Card className="border-palesky-400/30 bg-gradient-to-r from-palesky-900/30 via-surface-900 to-surface-950">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-palesky-500/20 text-palesky-300 flex items-center justify-center text-xl flex-shrink-0">
+                    📢
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-white text-base">LevelUp AI Rasmiy Telegram Kanaliga Qo'shiling!</h3>
+                    <p className="text-xs text-surface-300 mt-0.5">
+                      Har kuni bepul audio darslar, grammatika lug'atlari, IELTS maslahatlar hamda jonli testlar! (ID: -1003995157041)
+                    </p>
+                  </div>
+                </div>
+                <Button size="sm" variant="secondary" icon={ExternalLink} onClick={handleOpenFreeChannel} className="text-palesky-200 border-palesky-300/40 flex-shrink-0">
+                  Kanalga Qo'shilish
+                </Button>
+              </div>
+            </Card>
+          </motion.div>
 
           {/* Core Overview Grid */}
           <div className="grid md:grid-cols-3 gap-4">
@@ -232,6 +257,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* Test Review Modal */}
       <TestReviewModal
         isOpen={showReviewModal}
         onClose={() => setShowReviewModal(false)}

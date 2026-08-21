@@ -2,6 +2,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { Menu, X, Play, Send } from 'lucide-react'
 import useStore from '../../store/useStore'
+import { TELEGRAM_CHANNEL_LINK } from '../../utils/telegramBot'
 
 export default function Navbar() {
   const navigate = useNavigate()
@@ -23,7 +24,7 @@ export default function Navbar() {
   }
 
   const handleOpenFreeChannel = () => {
-    window.open('https://t.me/yourlevel_now_bot', '_blank')
+    window.open(TELEGRAM_CHANNEL_LINK, '_blank')
   }
 
   const navLinks = [
