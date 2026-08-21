@@ -20,6 +20,18 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Auto-open Google Auth modal on first site visit if user is not authenticated yet
+  useEffect(() => {
+    const hasSeenAuth = sessionStorage.getItem('levelup_seen_google_auth')
+    if (!user.isAuthenticated && !user.name && !hasSeenAuth) {
+      const timer = setTimeout(() => {
+        setShowAuthModal(true)
+        sessionStorage.setItem('levelup_seen_google_auth', 'true')
+      }, 1000)
+      return () => clearTimeout(timer)
+    }
+  }, [user.isAuthenticated, user.name])
+
   const handleStartTest = () => {
     store.resetDiagnostic()
     store.startDiagnostic()
@@ -96,7 +108,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setShowAuthModal(true)}
-                  className="text-xs px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-surface-200 hover:text-white transition-all border border-white/10 flex items-center gap-1.5"
+                  className="text-xs px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-surface-200 hover:text-white transition-all border border-white/10 flex items-center gap-1.5 shadow-sm"
                 >
                   <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
