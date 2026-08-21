@@ -5,6 +5,10 @@ const initialState = {
   // User Profile (Step 1)
   user: {
     name: '',
+    email: '',
+    avatar: '',
+    isAuthenticated: false,
+    authProvider: null,
     age: '',
     country: 'Uzbekistan',
     occupation: '',
@@ -138,9 +142,26 @@ const useStore = create(
     (set, get) => ({
       ...initialState,
 
-      // ========== User Profile ==========
+      // ========== User Profile & Google Auth ==========
       setUser: (userData) => set((state) => ({
         user: { ...state.user, ...userData }
+      })),
+
+      loginWithGoogle: (googleUser) => set((state) => ({
+        user: {
+          ...state.user,
+          name: googleUser.name || 'Google Learner',
+          email: googleUser.email || 'learner@gmail.com',
+          avatar: googleUser.picture || 'https://lh3.googleusercontent.com/a/default-user',
+          isAuthenticated: true,
+          authProvider: 'google',
+        }
+      })),
+
+      logout: () => set((state) => ({
+        user: {
+          ...initialState.user,
+        }
       })),
 
       // ========== Goals ==========
